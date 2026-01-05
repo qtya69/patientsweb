@@ -1,1 +1,44 @@
-<p>visit works!</p>
+<h2>Látogatások Kezelése</h2>
+
+<div class="card mb-3">
+  <div class="card-body">
+    <h5 class="card-title">{{ isEditing ? 'Látogatás Szerkesztése' : 'Új Látogatás' }}</h5>
+    <div class="row g-3">
+      <div class="col-md-4">
+        <input type="date" class="form-control" [(ngModel)]="currentVisit.date">
+      </div>
+      <div class="col-md-4">
+        <input type="text" class="form-control" placeholder="Leírás" [(ngModel)]="currentVisit.description">
+      </div>
+      <div class="col-md-4">
+        <input type="number" class="form-control" placeholder="Páciens ID" [(ngModel)]="currentVisit.patientId">
+      </div>
+    </div>
+    <button class="btn btn-primary mt-3" (click)="saveVisit()">{{ isEditing ? 'Frissítés' : 'Mentés' }}</button>
+    <button class="btn btn-secondary mt-3 ms-2" (click)="resetForm()" *ngIf="isEditing">Mégse</button>
+  </div>
+</div>
+
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Dátum</th>
+      <th>Leírás</th>
+      <th>Páciens ID</th>
+      <th>Műveletek</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let v of visits">
+      <td>{{ v.id }}</td>
+      <td>{{ v.date }}</td>
+      <td>{{ v.description }}</td>
+      <td>{{ v.patientId }}</td>
+      <td>
+        <button class="btn btn-sm btn-warning me-2" (click)="editVisit(v)">Szerkesztés</button>
+        <button class="btn btn-sm btn-danger" (click)="deleteVisit(v.id)">Törlés</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
