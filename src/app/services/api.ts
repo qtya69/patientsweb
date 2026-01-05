@@ -1,3 +1,12 @@
+/*
+* File: api.ts
+* Author: Traxler Koppány
+* Copyright: 2025, Traxler Koppány
+* Group: Szoft II-N
+* Date: 2026-01-05
+* Github: https://github.com/qtya69/
+* Licenc: MIT
+*/
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';

@@ -1,13 +1,22 @@
+/*
+* File: patient.component.ts
+* Author: Traxler Koppány
+* Copyright: 2025, Traxler Koppány
+* Group: Szoft II-N
+* Date: 2026-01-05
+* Github: https://github.com/qtya69/
+* Licenc: MIT
+*/
 import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common'; // <--- FONTOS
-import { FormsModule } from '@angular/forms';     // <--- FONTOS
-import { ApiService } from '../services/api'; // Ellenőrizd az útvonalat!
-import { Patient } from '../models'; // Ellenőrizd az útvonalat!
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { ApiService } from '../services/api';
+import { Patient } from '../models';
 
 @Component({
   selector: 'app-patient',
   standalone: true,
-  imports: [CommonModule, FormsModule], // <--- ITT KELL IMPORTÁLNI ŐKET
+  imports: [CommonModule, FormsModule],
   templateUrl: './patient.component.html',
   styleUrls: ['./patient.component.css']
 })
